@@ -76,6 +76,8 @@ export default function AdminSidebar() {
     },
     { path: "/users", icon: <Users size={18} />, label: "Quản Lý Người dùng" },
     { path: "/stats", icon: <BarChart size={18} />, label: "Thống kê" },
+     { path: "/orders", icon: <Package size={18} />, label: "Quản Lý Đơn hàng" },
+    
   ];
 
   return (
