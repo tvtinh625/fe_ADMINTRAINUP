@@ -1,0 +1,184 @@
+.user-management {
+  padding: 32px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2937; // màu chữ đen xám
+  background: #f9fafb; // nền trắng xám
+  min-height: 80vh;
+
+  &__header {
+    margin-bottom: 25px;
+    text-align: left;
+
+    &__title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a; // xanh đen
+      margin-bottom: 6px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+      color: #374151; // xám đậm
+      font-weight: 500;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      flex: 1;
+      max-width: 400px;
+
+      input {
+        border: none;
+        outline: none;
+        background: transparent;
+        margin-left: 8px;
+        width: 100%;
+        font-size: 14px;
+        color: #1f2937;
+
+        &::placeholder {
+          color: #94a3b8; // xám nhạt
+        }
+      }
+
+      svg {
+        color: #94a3b8;
+      }
+    }
+
+    select {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      color: #1f2937;
+      transition: 0.2s;
+
+      &:hover {
+        border-color: #3b82f6; // xanh đen khi hover
+      }
+    }
+  }
+
+  .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      cursor: pointer;
+      background-color: #e2e8f0; // xám nhạt
+      font-weight: 600;
+      font-size: 14px;
+      color: #0f172a; // xanh đen
+      user-select: none;
+
+      &:hover {
+        background-color: #cbd5e1; // xám đậm hơn khi hover
+      }
+    }
+
+    td {
+      font-size: 14px;
+      color: #1f2937;
+      border-bottom: 1px solid #e2e8f0;
+
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-right: 6px;
+        padding: 6px;
+        border-radius: 6px;
+        transition: all 0.2s;
+
+        &:hover {
+          color: #3b82f6; // xanh đen
+        }
+
+        svg {
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+
+  .status-btn {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+
+    &.active {
+      background-color: #3b82f6; // xanh đen
+      color: #fff;
+    }
+
+    &.inactive {
+      background-color: #64748b; // xám đậm
+      color: #fff;
+    }
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+
+    button {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      &:hover:not(:disabled) {
+        background-color: #3b82f6; // xanh đen hover
+        color: #fff;
+      }
+    }
+  }
+}
