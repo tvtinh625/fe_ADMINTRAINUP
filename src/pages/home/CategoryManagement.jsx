@@ -130,24 +130,28 @@ const CategoryManagement = () => {
   }
 
   // 🗑️ Xóa danh mục
-  const handleDelete = async (id) => {
-    Modal.confirm({
-      title: "Xác nhận xóa",
-      content: "Bạn có chắc muốn xóa danh mục này không?",
-      okText: "Xóa",
-      cancelText: "Hủy",
-      onOk: async () => {
-        try {
-          await categoryService.remove(id);
-          message.success("🗑️ Xóa danh mục thành công!");
-          fetchCategories();
-        } catch (err) {
-          console.error("❌ Lỗi xóa danh mục:", err);
-          message.error("Không thể xóa danh mục!");
-        }
-      },
-    });
-  };
+const handleDelete = (id) => {
+  // 🔧 Đóng modal custom nếu đang mở
+  setShowModal(false);
+
+  Modal.confirm({
+    title: "Xác nhận xóa",
+    content: "Bạn có chắc muốn xóa danh mục này không?",
+    okText: "Xóa",
+    cancelText: "Hủy",
+    onOk: async () => {
+      try {
+        await categoryService.remove(id);
+        message.success("🗑️ Xóa danh mục thành công!");
+        fetchCategories();
+      } catch (err) {
+        console.error("❌ Lỗi xóa danh mục:", err);
+        message.error("Không thể xóa danh mục!");
+      }
+    },
+  });
+};
+
 
   // 🟢 Toggle trạng thái
   const toggleActive = async (cat) => {
@@ -307,7 +311,6 @@ const CategoryManagement = () => {
         </div>
       )}
 
-      {/* Modal lỗi server */}
       <Modal
         open={errorModal}
         footer={[

@@ -159,17 +159,20 @@
 
   /* 🪟 Modal */
   .modal-backdrop {
-    position: fixed;
+     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.85);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 200;
+
+    /* 🔧 Giảm z-index xuống để Modal.confirm của AntD nằm trên */
+    z-index: 90;
+
     animation: fadeIn 0.3s ease;
 
     .modal-content {
-      background: #1e293b;
+     background: #1e293b;
       padding: 28px;
       border-radius: 14px;
       width: 420px;
@@ -234,6 +237,8 @@
           cursor: pointer;
         }
       }
+      /* 🪟 Modal */
+
 
       .modal-actions {
         display: flex;

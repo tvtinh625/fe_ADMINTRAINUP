@@ -391,9 +391,9 @@ export default function CreateProduct() {
         sizeErrors.weight = "Vui lòng nhập trọng lượng";
         hasError = true;
       } else {
-        const weightPattern = /^\d+(\.\d+)?\s*kg$/i;
+        const weightPattern = /^\d+(\.\d+)?\s*gram$/i;
         if (!weightPattern.test(size.weight.trim())) {
-          sizeErrors.weight = "Trọng lượng phải theo định dạng hợp lệ (vd: 4.5kg)";
+          sizeErrors.weight = "Trọng lượng phải theo định dạng hợp lệ (vd: 450gram)";
           hasError = true;
         }
       }
@@ -753,7 +753,7 @@ export default function CreateProduct() {
     <div className="create-product-container">
       {/* Modal Message - Render ở cấp cao nhất để position:fixed hoạt động */}
       {modalMessage.show && (
-        <div className="modal-overlay" onClick={(e) => {
+        <div className="modal-overlay" onClick={() => {
           // Không cho đóng modal khi click overlay nếu đang thành công
           if (modalMessage.type !== "success") {
             setModalMessage({ ...modalMessage, show: false });
@@ -1110,7 +1110,7 @@ export default function CreateProduct() {
                                 <label>Trọng lượng <span className="required">*</span></label>
                                 <input
                                   type="text"
-                                  placeholder="VD: 4.5kg, 10kg..."
+                                  placeholder="VD: 990 gram"
                                   value={size.weight}
                                   onChange={(e) => {
                                     handleSizeChange(i, "weight", e.target.value);

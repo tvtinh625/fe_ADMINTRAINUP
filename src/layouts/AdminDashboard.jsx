@@ -9,7 +9,7 @@ export default function AdminDashboard() {
       <div className="admin-body">
         <AdminSidebar />
         <main className="admin-content">
-          <Outlet /> {/* ✅ hiển thị các page con */}
+          <Outlet /> 
         </main>
       </div>
     </div>
