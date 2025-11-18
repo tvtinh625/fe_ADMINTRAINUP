@@ -1,52 +1,71 @@
-// UserManagement.jsx
-import React, { useState, useMemo } from "react";
-import { Search, Edit, Trash2, Eye, User } from "lucide-react";
+import React, { useState, useEffect, useMemo } from "react";
+import { Search, User } from "lucide-react";
+import { message, Spin, Modal, Select, Input } from "antd";
+import userManagementService from "../../services/userManagementService";
 import "../../styles/pages/home/UserManagement.scss";
 
+const { TextArea } = Input;
+
+const STATUS_OPTIONS = [
+  { value: "PENDING", label: "PENDING" },
+  { value: "ACTIVE", label: "ACTIVE" },
+  { value: "INACTIVE", label: "INACTIVE" },
+  { value: "BLOCKED", label: "BLOCKED" },
+];
+
 export default function UserManagement() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedRole, setSelectedRole] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const itemsPerPage = 5;
 
-  // Dữ liệu user giả lập
-  const usersData = [
-    { id: 1, name: "Nguyen Van A", email: "a@gmail.com", role: "admin", active: true },
-    { id: 2, name: "Tran Thi B", email: "b@gmail.com", role: "user", active: true },
-    { id: 3, name: "Le Van C", email: "c@gmail.com", role: "user", active: false },
-    { id: 4, name: "Pham Thi D", email: "d@gmail.com", role: "admin", active: true },
-    { id: 5, name: "Hoang Van E", email: "e@gmail.com", role: "user", active: true },
-    { id: 6, name: "Nguyen Thi F", email: "f@gmail.com", role: "user", active: false },
-    { id: 7, name: "Tran Van G", email: "g@gmail.com", role: "user", active: true },
-  ];
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [newStatus, setNewStatus] = useState("");
+  const [reason, setReason] = useState("");
 
-  const [users, setUsers] = useState(usersData);
+  const itemsPerPage = 8;
 
-  const roles = ["all", ...new Set(users.map((u) => u.role))];
+  /* ======================= LOAD USERS ====================== */
+  const fetchUsers = async () => {
+    setLoading(true);
+    try {
+      const res = await userManagementService.getAllUsers();
+      const data = res.data?.data || [];
+      const usersWithId = data.map((user) => ({ ...user, _id: user._id || user.id }));
+      setUsers(usersWithId);
+    } catch (error) {
+      console.error("Fetch users error:", error);
+      message.error("Lấy danh sách người dùng thất bại!");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  // Lọc và sort
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  /* ====================== FILTER + SORT ====================== */
   const filteredUsers = useMemo(() => {
-    let filtered = users.filter((user) => {
-      const matchesSearch =
-        user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        user.email.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesRole = selectedRole === "all" || user.role === selectedRole;
-      return matchesSearch && matchesRole;
-    });
+    let filtered = users.filter((user) =>
+      [user.username, user.email, user.provider, user.status, user.phone].some(
+        (v) => v && v.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    );
 
     if (sortConfig.key) {
       filtered.sort((a, b) => {
-        const aValue = a[sortConfig.key];
-        const bValue = b[sortConfig.key];
-        if (aValue < bValue) return sortConfig.direction === "asc" ? -1 : 1;
-        if (aValue > bValue) return sortConfig.direction === "asc" ? 1 : -1;
-        return 0;
+        const aValue = a[sortConfig.key] ?? "";
+        const bValue = b[sortConfig.key] ?? "";
+        return sortConfig.direction === "asc"
+          ? aValue.localeCompare(bValue)
+          : bValue.localeCompare(aValue);
       });
     }
-
     return filtered;
-  }, [users, searchTerm, selectedRole, sortConfig]);
+  }, [users, searchTerm, sortConfig]);
 
   const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
   const paginatedUsers = filteredUsers.slice(
@@ -54,6 +73,7 @@ export default function UserManagement() {
     currentPage * itemsPerPage
   );
 
+  /* ========================== SORT ========================== */
   const handleSort = (key) => {
     setSortConfig((prev) => ({
       key,
@@ -61,9 +81,41 @@ export default function UserManagement() {
     }));
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm("Bạn có chắc chắn muốn xóa người dùng này?")) {
-      setUsers((prev) => prev.filter((u) => u.id !== id));
+  /* =================== OPEN MODAL THAY ĐỔI =================== */
+  const openStatusModal = (user, status) => {
+    setSelectedUser(user);
+    setNewStatus(status);
+    setReason("");
+    setIsModalOpen(true);
+  };
+
+  /* =================== CONFIRM CHANGE STATUS =================== */
+  const handleConfirmStatus = async () => {
+    if (!reason.trim()) {
+      return message.warning("Vui lòng nhập lý do!");
+    }
+
+    try {
+      const res = await userManagementService.updateUserStatus(selectedUser._id, {
+        status: newStatus,
+        reason: reason,
+      });
+
+      const updatedUser = res.data?.data;
+
+      setUsers((prev) =>
+        prev.map((u) =>
+          u._id === selectedUser._id
+            ? updatedUser || { ...u, status: newStatus }
+            : u
+        )
+      );
+
+      message.success("Cập nhật trạng thái thành công!");
+      setIsModalOpen(false);
+    } catch (error) {
+      console.error("Update status error:", error);
+      message.error("Cập nhật trạng thái thất bại!");
     }
   };
 
@@ -73,69 +125,72 @@ export default function UserManagement() {
         {/* Header */}
         <div className="user-management__header">
           <h1 className="user-management__title">
-            <User size={32} /> Quản lý người dùng
+            <User size={24} /> Quản lý người dùng
           </h1>
           <p className="user-management__subtitle">
             Quản lý {filteredUsers.length} người dùng
           </p>
         </div>
 
-        {/* Filters */}
+        {/* Search */}
         <div className="user-management__filters">
           <div className="search-box">
-            <Search size={20} />
+            <Search size={18} />
             <input
               type="text"
-              placeholder="Tìm kiếm theo tên hoặc email..."
+              placeholder="Tìm kiếm username, email, provider, trạng thái, phone..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
-          <select
-            value={selectedRole}
-            onChange={(e) => setSelectedRole(e.target.value)}
-          >
-            {roles.map((role) => (
-              <option key={role} value={role}>
-                {role === "all" ? "Tất cả vai trò" : role}
-              </option>
-            ))}
-          </select>
         </div>
 
         {/* Table */}
-        <table className="user-table">
-          <thead>
-            <tr>
-              <th onClick={() => handleSort("name")}>Tên</th>
-              <th onClick={() => handleSort("email")}>Email</th>
-              <th onClick={() => handleSort("role")}>Vai trò</th>
-              <th>Trạng thái</th>
-              <th>Hành động</th>
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedUsers.map((user) => (
-              <tr key={user.id}>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{user.role}</td>
-                <td>{user.active ? "Hoạt động" : "Ngưng hoạt động"}</td>
-                <td>
-                  <button>
-                    <Eye size={16} />
-                  </button>
-                  <button>
-                    <Edit size={16} />
-                  </button>
-                  <button onClick={() => handleDelete(user.id)}>
-                    <Trash2 size={16} />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <Spin spinning={loading} tip="Đang tải..." size="large">
+          <div style={{ minHeight: 250 }}>
+            <table className="user-table">
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort("username")}>Tên</th>
+                  <th onClick={() => handleSort("email")}>Email</th>
+                  <th onClick={() => handleSort("provider")}>Provider</th>
+                  <th onClick={() => handleSort("status")}>Trạng thái</th>
+                  <th onClick={() => handleSort("phone")}>SĐT</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {paginatedUsers.length > 0 ? (
+                  paginatedUsers.map((user) => (
+                    <tr key={user._id}>
+                      <td>{user.username}</td>
+                      <td>{user.email}</td>
+                      <td>{user.provider || "-"}</td>
+                      <td>
+                        <Select
+                          value={user.status}
+                          style={{ width: 150 }}
+                          onChange={(value) => openStatusModal(user, value)}
+                          options={STATUS_OPTIONS}
+                        />
+                      </td>
+                      <td>{user.phone || "-"}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: "center" }}>
+                      Không có dữ liệu
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Spin>
 
         {/* Pagination */}
         {totalPages > 1 && (
@@ -146,6 +201,7 @@ export default function UserManagement() {
             >
               Trước
             </button>
+
             {[...Array(totalPages)].map((_, i) => (
               <button
                 key={i}
@@ -155,6 +211,7 @@ export default function UserManagement() {
                 {i + 1}
               </button>
             ))}
+
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
@@ -164,6 +221,32 @@ export default function UserManagement() {
           </div>
         )}
       </div>
+
+      {/* Modal reason */}
+      <Modal
+        title="Xác nhận thay đổi trạng thái"
+        open={isModalOpen}
+        okText="Xác nhận"
+        cancelText="Hủy"
+        onCancel={() => setIsModalOpen(false)}
+        onOk={handleConfirmStatus}
+      >
+        <p>
+          Bạn đang thay đổi trạng thái người dùng: <b>{selectedUser?.username}</b>
+        </p>
+
+        <p>
+          Trạng thái mới: <b>{newStatus}</b>
+        </p>
+
+        <p>Lý do thay đổi:</p>
+        <TextArea
+          rows={4}
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          placeholder="Nhập lý do..."
+        />
+      </Modal>
     </div>
   );
 }

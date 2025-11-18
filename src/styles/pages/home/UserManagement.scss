@@ -1,28 +1,27 @@
 .user-management {
-  padding: 32px;
+  padding: 16px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #1f2937; // màu chữ đen xám
-  background: #f9fafb; // nền trắng xám
-  min-height: 80vh;
+  color: #1f2937;
+  background: #f9fafb;
+  min-height: 70vh;
 
   &__header {
-    margin-bottom: 25px;
+    margin-bottom: 16px;
     text-align: left;
 
     &__title {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: 28px;
+      gap: 8px;
+      font-size: 22px;
       font-weight: 700;
-      color: #0f172a; // xanh đen
-      margin-bottom: 6px;
+      color: #0f172a;
+      margin-bottom: 4px;
     }
 
     &__subtitle {
-      font-size: 15px;
-      color: #374151; // xám đậm
+      font-size: 13px;
+      color: #374151;
       font-weight: 500;
     }
   }
@@ -31,30 +30,30 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 12px;
 
     .search-box {
       display: flex;
       align-items: center;
       background-color: #fff;
       border: 1px solid #cbd5e1;
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
       flex: 1;
-      max-width: 400px;
+      max-width: 300px;
 
       input {
         border: none;
         outline: none;
         background: transparent;
-        margin-left: 8px;
+        margin-left: 6px;
         width: 100%;
-        font-size: 14px;
+        font-size: 13px;
         color: #1f2937;
 
         &::placeholder {
-          color: #94a3b8; // xám nhạt
+          color: #94a3b8;
         }
       }
 
@@ -64,17 +63,17 @@
     }
 
     select {
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 6px;
       border: 1px solid #cbd5e1;
       background-color: #fff;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       color: #1f2937;
       transition: 0.2s;
 
       &:hover {
-        border-color: #3b82f6; // xanh đen khi hover
+        border-color: #3b82f6;
       }
     }
   }
@@ -82,32 +81,36 @@
   .user-table {
     width: 100%;
     border-collapse: collapse;
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    margin-bottom: 20px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 12px;
+    table-layout: fixed; // Cố định cột
 
     th, td {
-      padding: 12px 15px;
+      padding: 8px 10px;
       text-align: left;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis; // Nếu nội dung quá dài sẽ bị "..."
+      white-space: nowrap; // Không xuống dòng
+      
     }
 
     th {
       cursor: pointer;
-      background-color: #e2e8f0; // xám nhạt
+      background-color: #e2e8f0;
       font-weight: 600;
-      font-size: 14px;
-      color: #0f172a; // xanh đen
+      color: #0f172a;
       user-select: none;
 
       &:hover {
-        background-color: #cbd5e1; // xám đậm hơn khi hover
+        background-color: #cbd5e1;
       }
     }
 
     td {
-      font-size: 14px;
       color: #1f2937;
       border-bottom: 1px solid #e2e8f0;
 
@@ -115,13 +118,13 @@
         background: none;
         border: none;
         cursor: pointer;
-        margin-right: 6px;
-        padding: 6px;
-        border-radius: 6px;
+        margin-right: 4px;
+        padding: 4px;
+        border-radius: 4px;
         transition: all 0.2s;
 
         &:hover {
-          color: #3b82f6; // xanh đen
+          color: #3b82f6;
         }
 
         svg {
@@ -129,24 +132,36 @@
         }
       }
     }
+
+    // Cố định chiều rộng từng cột (tỉ lệ)
+    th:nth-child(1),
+    td:nth-child(1) { width: 20%; } // Username
+    th:nth-child(2),
+    td:nth-child(2) { width: 25%; } // Email
+    th:nth-child(3),
+    td:nth-child(3) { width: 20%; } // Provider
+    th:nth-child(4),
+    td:nth-child(4) { width: 15%; } // Status
+    th:nth-child(5),
+    td:nth-child(5) { width: 20%; } // Phone
   }
 
   .status-btn {
-    padding: 5px 12px;
-    border-radius: 8px;
+    padding: 4px 10px;
+    border-radius: 6px;
     border: 1px solid transparent;
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
     font-weight: 500;
     transition: all 0.2s;
 
     &.active {
-      background-color: #3b82f6; // xanh đen
+      background-color: #3b82f6;
       color: #fff;
     }
 
     &.inactive {
-      background-color: #64748b; // xám đậm
+      background-color: #64748b;
       color: #fff;
     }
 
@@ -158,15 +173,15 @@
   .pagination {
     display: flex;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 4px;
 
     button {
-      padding: 6px 14px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
       border: 1px solid #cbd5e1;
       background-color: #fff;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       transition: all 0.2s;
 
@@ -176,7 +191,7 @@
       }
 
       &:hover:not(:disabled) {
-        background-color: #3b82f6; // xanh đen hover
+        background-color: #3b82f6;
         color: #fff;
       }
     }
