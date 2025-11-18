@@ -58,7 +58,7 @@ export const categorySchema = yup.object().shape({
     
   description: yup
     .string()
-    .max(500, "⚠️ Mô tả không được quá 500 ký tự"),
+    .max(255, "⚠️ Mô tả không được quá 255 ký tự"),
 
   active: yup
     .boolean()
