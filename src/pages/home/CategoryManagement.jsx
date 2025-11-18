@@ -6,6 +6,9 @@ import categoryService from "../../services/categoryService";
 import { categorySchema } from "../../util/validators";
 import { ERROR_CODES } from "../../util/constants";
 import "../../styles/pages/home/CategoryManagement.scss";
+import '@ant-design/v5-patch-for-react-19'; // thư viện pop-up này đẹp nha
+
+
 
 const CategoryManagement = () => {
   const [categories, setCategories] = useState([]);
@@ -141,13 +144,17 @@ const handleDelete = (id) => {
     cancelText: "Hủy",
     onOk: async () => {
       try {
-        await categoryService.remove(id);
-        message.success("🗑️ Xóa danh mục thành công!");
-        fetchCategories();
-      } catch (err) {
-        console.error("❌ Lỗi xóa danh mục:", err);
-        message.error("Không thể xóa danh mục!");
-      }
+    const res = await categoryService.delete(id);
+    message.success("🗑️ Xóa danh mục thành công!");
+    fetchCategories();
+  } catch (err) {
+    console.error("❌ Lỗi xóa danh mục:", err);
+    const messageBackend = err?.response?.data?.message || "Không thể xóa danh mục!";
+    Modal.error({
+      title: "Xóa thất bại",
+      content: messageBackend,
+    });
+  }
     },
   });
 };
