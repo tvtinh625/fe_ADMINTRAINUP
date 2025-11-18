@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Table,
   Tag,
@@ -11,82 +11,13 @@ import {
   Tooltip,
 } from "antd";
 import { EyeOutlined } from "@ant-design/icons";
+import orderService from "../../services/orderService";
 import "../../styles/pages/home/OrderManagement.scss";
 
 const { Option } = Select;
 
 export default function OrderManagement() {
-  // ---------------------------
-  // MOCK DATA
-  // ---------------------------
-  const mockOrders = [
-    {
-      orderId: 1,
-      orderCode: "ORD-001",
-      customerName: "Nguyễn Văn A",
-      customerPhone: "0900000000",
-      customerEmail: "a@gmail.com",
-      shippingAddress: "123 Lê Lợi, Q1, TP.HCM",
-      note: "Giao trong giờ hành chính",
-      totalAmount: 350000,
-      status: "PENDING",
-      createdAt: "2025-02-16 08:30",
-      items: [
-        {
-          productId: 10,
-          productName: "Whey Gold Standard",
-          sizeName: "2kg",
-          flavorName: "Chocolate",
-          quantity: 1,
-          price: 150000,
-          totalPrice: 150000,
-        },
-        {
-          productId: 22,
-          productName: "BCAA Powder",
-          sizeName: "500g",
-          flavorName: "Dưa hấu",
-          quantity: 2,
-          price: 100000,
-          totalPrice: 200000,
-        },
-      ],
-    },
-    {
-      orderId: 2,
-      orderCode: "ORD-002",
-      customerName: "Trần Thị B",
-      customerPhone: "0911111111",
-      customerEmail: "b@gmail.com",
-      shippingAddress: "Đà Nẵng",
-      note: "",
-      totalAmount: 520000,
-      status: "SHIPPING",
-      createdAt: "2025-02-17 10:45",
-      items: [
-        {
-          productId: 33,
-          productName: "Pre-Workout",
-          sizeName: "300g",
-          flavorName: "Cam",
-          quantity: 1,
-          price: 250000,
-          totalPrice: 250000,
-        },
-        {
-          productId: 44,
-          productName: "Gym T-Shirt",
-          sizeName: "L",
-          flavorName: "-",
-          quantity: 1,
-          price: 270000,
-          totalPrice: 270000,
-        },
-      ],
-    },
-  ];
-
-  const [orders, setOrders] = useState(mockOrders);
+  const [orders, setOrders] = useState([]);
   const [open, setOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [filterText, setFilterText] = useState("");
@@ -104,12 +35,52 @@ export default function OrderManagement() {
   };
 
   // ---------------------------
-  // Handle status change
+  // Fetch API getAllOrders()
+  // ---------------------------
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const data = await orderService.getAllOrders();
+        console.log("Orders API:", data);
+
+        const mapped = data.map((o) => ({
+          orderId: o._id,
+          orderCode: o.orderNumber,
+          customerName: o.shippingAddress?.recipientName || "",
+          customerPhone: o.shippingAddress?.phoneNumber || "",
+          customerEmail: "",
+          shippingAddress: o.shippingAddress?.fullAddress || "",
+          note: o.note || "",
+          totalAmount: Number(o.totalAmount),
+          status: o.status,
+          createdAt: o.createdAt,
+          items: o.items?.map((i) => ({
+            productId: i.productId,
+            productName: i.productName,
+            sizeName: i.sizeName,
+            flavorName: i.flavorName,
+            quantity: i.quantity,
+            price: Number(i.price),
+            totalPrice: Number(i.subtotal),
+          })) || [],
+        }));
+
+        setOrders(mapped);
+      } catch (error) {
+        console.error("Failed to fetch orders:", error);
+      }
+    };
+
+    fetchOrders();
+  }, []);
+
+  // ---------------------------
+  // Handle status change (local only)
   // ---------------------------
   const handleStatusChange = (value) => {
     setSelectedOrder((prev) => ({ ...prev, status: value }));
-    setOrders((prevOrders) =>
-      prevOrders.map((o) =>
+    setOrders((prev) =>
+      prev.map((o) =>
         o.orderId === selectedOrder.orderId ? { ...o, status: value } : o
       )
     );
@@ -118,11 +89,13 @@ export default function OrderManagement() {
   // ---------------------------
   // Filtered Orders
   // ---------------------------
-  const filteredOrders = orders.filter(
-    (o) =>
-      o.orderCode.toLowerCase().includes(filterText.toLowerCase()) ||
-      o.customerName.toLowerCase().includes(filterText.toLowerCase())
-  ).filter((o) => (filterStatus ? o.status === filterStatus : true));
+  const filteredOrders = orders
+    .filter(
+      (o) =>
+        o.orderCode.toLowerCase().includes(filterText.toLowerCase()) ||
+        o.customerName.toLowerCase().includes(filterText.toLowerCase())
+    )
+    .filter((o) => (filterStatus && filterStatus !== "ALL" ? o.status === filterStatus : true));
 
   // ---------------------------
   // Columns
@@ -188,13 +161,21 @@ export default function OrderManagement() {
       <h2>Quản lý đơn hàng</h2>
 
       {/* Filter */}
-      <div style={{ marginBottom: 16, display: "flex", gap: "12px", flexWrap: "wrap" }}>
+      <div
+        style={{
+          marginBottom: 16,
+          display: "flex",
+          gap: "12px",
+          flexWrap: "wrap",
+        }}
+      >
         <Input
           placeholder="Tìm mã đơn hoặc khách hàng"
           style={{ width: 240 }}
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
         />
+
         <Select
           placeholder="Chọn trạng thái"
           style={{ width: 180 }}
@@ -202,6 +183,7 @@ export default function OrderManagement() {
           onChange={(value) => setFilterStatus(value)}
           allowClear
         >
+          <Option value="ALL">Tất cả</Option>   {/* ✔ Thêm dòng này */}
           {Object.keys(statusColors).map((s) => (
             <Option key={s} value={s}>
               {s}
@@ -233,9 +215,6 @@ export default function OrderManagement() {
               </Descriptions.Item>
               <Descriptions.Item label="Số điện thoại">
                 {selectedOrder.customerPhone}
-              </Descriptions.Item>
-              <Descriptions.Item label="Email">
-                {selectedOrder.customerEmail}
               </Descriptions.Item>
               <Descriptions.Item label="Địa chỉ">
                 {selectedOrder.shippingAddress}
