@@ -28,10 +28,8 @@ export default function OrderManagement() {
   // ---------------------------
   const statusColors = {
     PENDING: "orange",
-    SHIPPING: "blue",
-    COMPLETED: "green",
+    CONFIRMED: "green",
     CANCELLED: "red",
-    PAID: "purple",
   };
 
   // ---------------------------
@@ -44,7 +42,7 @@ export default function OrderManagement() {
         console.log("Orders API:", data);
 
         const mapped = data.map((o) => ({
-          orderId: o._id,
+          orderId: o.id,
           orderCode: o.orderNumber,
           customerName: o.shippingAddress?.recipientName || "",
           customerPhone: o.shippingAddress?.phoneNumber || "",
@@ -54,15 +52,16 @@ export default function OrderManagement() {
           totalAmount: Number(o.totalAmount),
           status: o.status,
           createdAt: o.createdAt,
-          items: o.items?.map((i) => ({
-            productId: i.productId,
-            productName: i.productName,
-            sizeName: i.sizeName,
-            flavorName: i.flavorName,
-            quantity: i.quantity,
-            price: Number(i.price),
-            totalPrice: Number(i.subtotal),
-          })) || [],
+          items:
+            o.items?.map((i) => ({
+              productId: i.productId,
+              productName: i.productName,
+              sizeName: i.sizeName,
+              flavorName: i.flavorName,
+              quantity: i.quantity,
+              price: Number(i.price),
+              totalPrice: Number(i.subtotal),
+            })) || [],
         }));
 
         setOrders(mapped);
@@ -77,14 +76,36 @@ export default function OrderManagement() {
   // ---------------------------
   // Handle status change (local only)
   // ---------------------------
-  const handleStatusChange = (value) => {
+const handleStatusChange = async (value, order) => {
+
+  console.log(" orrderr ", order);
+  
+
+  try {
+    const payload = {
+      orderId: order.orderId,        // <-- giờ luôn có dữ liệu
+      newStatus: value,
+      note: order.note || ""
+    };
+
+    const updated = await orderService.updateStatusOrder(payload);
+    console.log("Update:", updated);
+
+    // Update Drawer
     setSelectedOrder((prev) => ({ ...prev, status: value }));
+
+    // Update danh sách
     setOrders((prev) =>
       prev.map((o) =>
-        o.orderId === selectedOrder.orderId ? { ...o, status: value } : o
+        o.orderId === order.orderId ? { ...o, status: value } : o
       )
     );
-  };
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+
 
   // ---------------------------
   // Filtered Orders
@@ -95,7 +116,9 @@ export default function OrderManagement() {
         o.orderCode.toLowerCase().includes(filterText.toLowerCase()) ||
         o.customerName.toLowerCase().includes(filterText.toLowerCase())
     )
-    .filter((o) => (filterStatus && filterStatus !== "ALL" ? o.status === filterStatus : true));
+    .filter((o) =>
+      filterStatus && filterStatus !== "ALL" ? o.status === filterStatus : true
+    );
 
   // ---------------------------
   // Columns
@@ -183,7 +206,7 @@ export default function OrderManagement() {
           onChange={(value) => setFilterStatus(value)}
           allowClear
         >
-          <Option value="ALL">Tất cả</Option>   {/* ✔ Thêm dòng này */}
+          <Option value="ALL">Tất cả</Option> {/* ✔ Thêm dòng này */}
           {Object.keys(statusColors).map((s) => (
             <Option key={s} value={s}>
               {s}
@@ -225,7 +248,7 @@ export default function OrderManagement() {
               <Descriptions.Item label="Trạng thái">
                 <Select
                   value={selectedOrder.status}
-                  onChange={handleStatusChange}
+                  onChange={(value) => handleStatusChange(value, selectedOrder)}
                   style={{ width: 180 }}
                 >
                   {Object.keys(statusColors).map((s) => (
@@ -254,9 +277,7 @@ export default function OrderManagement() {
                   {item.quantity} × {item.price.toLocaleString()}₫
                 </p>
                 <p>
-                  <strong>
-                    Tổng: {item.totalPrice.toLocaleString()}₫
-                  </strong>
+                  <strong>Tổng: {item.totalPrice.toLocaleString()}₫</strong>
                 </p>
               </div>
             ))}

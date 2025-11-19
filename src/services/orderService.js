@@ -5,6 +5,11 @@ const orderService = {
     const res = await axiosClient.get("/orders");
     return res.data?.data || [];
   },
+
+  updateStatusOrder :async (data) => {
+      const res = await axiosClient.patch("/orders/status",data);
+      return res.data?.data;
+  }
 };
 
 export default orderService;
