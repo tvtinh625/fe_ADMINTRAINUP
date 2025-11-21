@@ -7,6 +7,7 @@ import AdminRoute from "./AdminRoute.jsx";
 import CreateProduct from "../pages/home/CreateProduct.jsx";
 import OrderManagement from "../pages/home/OrderManagement.jsx";
 import UserManagement from "../pages/home/UserManagement.jsx";
+import ShopManagement from "../pages/home/ShopManagement.jsx";
 
 export default function AppRoutes() {
   return (
@@ -20,7 +21,7 @@ export default function AppRoutes() {
           <Route path="/products" element={<ProductManagement />} />
           <Route path="/product-types" element={<CategoryManagement />} />
           <Route path="/orders" element={<OrderManagement/>} />
-
+          <Route path="/shops" element={<ShopManagement />} />
           {/* ✅ Thêm tuyến cho CreateProduct */}
           <Route path="/add-product" element={<CreateProduct />} />
           <Route path="/add-product/:id" element={<CreateProduct />} />
