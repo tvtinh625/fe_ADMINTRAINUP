@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Home, Users, Package, BarChart, ChevronDown, ChevronUp } from "lucide-react";
+import { useState, useEffect } from 'react';
+import { Home, Users, Package, BarChart, ChevronDown, ChevronUp, Store } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import '../../../styles/layout/AdminSidebar.scss';
 
@@ -11,7 +11,7 @@ const MenuItem = ({ item }) => {
   const isSubMenuActive = item.submenu && item.submenu.some(sub => location.pathname.startsWith(sub.path));
 
   // Tự động mở submenu nếu đang ở một trong các đường dẫn con
-  useState(() => {
+  useEffect(() => {
     if (isSubMenuActive) {
       setIsOpen(true);
     }
@@ -76,8 +76,8 @@ export default function AdminSidebar() {
     },
     { path: "/users", icon: <Users size={18} />, label: "Quản Lý Người dùng" },
     { path: "/stats", icon: <BarChart size={18} />, label: "Thống kê" },
-     { path: "/orders", icon: <Package size={18} />, label: "Quản Lý Đơn hàng" },
-    
+    { path: "/orders", icon: <Package size={18} />, label: "Quản Lý Đơn hàng" },
+    { path: "/shops", icon: <Store size={18} />, label: "Quản Lý Shop" }
   ];
 
   return (
