@@ -8,6 +8,7 @@ import CreateProduct from "../pages/home/CreateProduct.jsx";
 import OrderManagement from "../pages/home/OrderManagement.jsx";
 import UserManagement from "../pages/home/UserManagement.jsx";
 import ShopManagement from "../pages/home/ShopManagement.jsx";
+import AdminHome from "../pages/home/AdminHome.jsx";
 
 export default function AppRoutes() {
   return (
@@ -17,7 +18,7 @@ export default function AppRoutes() {
       <Route element={<AdminRoute />}>
         {/* 🏢 2. Layout Admin (AdminDashboard) */}
         <Route element={<AdminDashboard />}>
-          <Route path="/" element={<div>Admin Dashboard Home</div>} />
+          <Route path="/" element={<AdminHome />} />
           <Route path="/products" element={<ProductManagement />} />
           <Route path="/product-types" element={<CategoryManagement />} />
           <Route path="/orders" element={<OrderManagement/>} />

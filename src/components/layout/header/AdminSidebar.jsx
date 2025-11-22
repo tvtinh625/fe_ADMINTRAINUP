@@ -65,7 +65,7 @@ const MenuItem = ({ item }) => {
 
 export default function AdminSidebar() {
   const menuItems = [
-    { path: "/home", icon: <Home size={18} />, label: "Tổng quan" },
+    { path: "/", icon: <Home size={18} />, label: "Tổng quan" },
     {
       label: "Sản Phẩm",
       icon: <Package size={18} />,
@@ -75,7 +75,6 @@ export default function AdminSidebar() {
       ],
     },
     { path: "/users", icon: <Users size={18} />, label: "Quản Lý Người dùng" },
-    { path: "/stats", icon: <BarChart size={18} />, label: "Thống kê" },
     { path: "/orders", icon: <Package size={18} />, label: "Quản Lý Đơn hàng" },
     { path: "/shops", icon: <Store size={18} />, label: "Quản Lý Shop" }
   ];
