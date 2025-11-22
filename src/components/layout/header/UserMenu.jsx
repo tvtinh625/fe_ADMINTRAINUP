@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { FaShoppingCart, FaUserCircle } from "react-icons/fa";
 import { FiChevronDown } from "react-icons/fi";
 import { Spin, message } from "antd";
 import '../../../styles/components/UserMenu.scss';
@@ -63,8 +62,7 @@ export default function UserMenu() {
 
   return (
     <div className="nav__actions" ref={dropdownRef}>
-      {/* Giỏ hàng */}
-      <FaShoppingCart className="cart-icon" onClick={() => navigate("/cart")} />
+      
 
       {user ? (
         <div className="user-logged">
