@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:3000/api";
+// Use Vite env var if provided, otherwise default to localhost:3000 (your backend)
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
 const REFRESH_ENDPOINT = "/auth/refresh-token"; // match your backend
 const MAX_RETRY = 1;
 

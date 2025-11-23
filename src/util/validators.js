@@ -65,6 +65,44 @@ export const categorySchema = yup.object().shape({
     .required("⚠️ Vui lòng chọn trạng thái danh mục"),
 });
 
+// ✅ Schema Cập nhật địa chỉ (Shop/Profile)
+export const addressUpdateSchema = yup.object().shape({
+  street: yup
+    .string()
+    .trim()
+    .required("Vui lòng nhập địa chỉ (street)")
+    .max(255, "Địa chỉ (street) không được quá 255 ký tự"),
+  // provinceId/districtId/wardCode may come as string from selects; transform to number
+  provinceId: yup
+    .number()
+    .transform((value, original) => {
+      if (original === null || original === undefined || original === "") return undefined;
+      const n = Number(original);
+      return Number.isNaN(n) ? original : n;
+    })
+    .required("Vui lòng chọn tỉnh/thành")
+    .typeError("Mã tỉnh/thành không hợp lệ"),
+  districtId: yup
+    .number()
+    .transform((value, original) => {
+      if (original === null || original === undefined || original === "") return undefined;
+      const n = Number(original);
+      return Number.isNaN(n) ? original : n;
+    })
+    .required("Vui lòng chọn quận/huyện")
+    .typeError("Mã quận/huyện không hợp lệ"),
+  wardCode: yup
+    .number()
+    .transform((value, original) => {
+      if (original === null || original === undefined || original === "") return undefined;
+      const n = Number(original);
+      return Number.isNaN(n) ? original : n;
+    })
+    .required("Vui lòng chọn phường/xã")
+    .typeError("Mã phường/xã không hợp lệ"),
+  country: yup.string().required("Vui lòng nhập quốc gia").max(100, "Quốc gia không được quá 100 ký tự"),
+});
+
 
 
 
