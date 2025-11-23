@@ -1,193 +1,301 @@
 .shop-management {
-  padding: 20px;
+  padding: 24px;
   font-family: "Inter", sans-serif;
-  background: #f8fafc;
-  min-height: 70vh;
+  background-color: #f4f5f7;
+  min-height: 50vh;
 
-  &__header {
-    margin-bottom: 18px;
-    color: #000;
-
-    &__title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0b1220;
-      margin-bottom: 6px;
-    }
-
-    &__subtitle {
-      margin: 0;
-      font-size: 13px;
-      color: #64748b;
-      font-weight: 500;
-    }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
   }
 
-  &__filters {
+  .sort-buttons {
     display: flex;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 16px;
 
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #000000;
-      padding: 8px 10px;
+    button {
+      padding: 8px 16px;
       border-radius: 8px;
-      flex: 1 1 320px;
-      max-width: 540px;
-
-      svg { color: #94a3b8; }
-
-      input {
-        border: none;
-        outline: none;
-        background: transparent;
-        font-size: 14px;
-        color: #0b1220;
-        width: 100%;
-
-        &::placeholder { color: #9aa6b2; }
-      }
-    }
-
-    .btn-add {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-      color: #fff;
       border: none;
-      border-radius: 8px;
+      font-weight: 500;
       cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      font-size: 15px;
+      transition: all 0.2s;
+      background-color: #3b82f6;
+      color: #fff;
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(79,70,229,0.12);
+        background-color: #2563eb;
+      }
+
+      &:disabled {
+        background-color: #a5b4fc;
+        cursor: not-allowed;
       }
     }
   }
 
-  /* ------------------- Table ------------------- */
-  .shop-table {
+  .table-container {
     width: 100%;
-    border-collapse: collapse;
-    background: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-    min-width: 720px;
-    border: 2px solid #000000;
+    overflow-x: auto;
 
-    th, td {
-      padding: 12px 10px;
-      font-size: 14px;
-      color: #0b1220;
-      text-align: left;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
-    thead th {
-      background: #f1f5f9;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    tbody tr { border-bottom: 1px solid #e6eef8; }
-
-    td .action-btn {
-      background: transparent;
-      border: none;
-      padding: 6px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
-      display: inline-flex;
-      align-items: center;
-
-      &.edit { color: #2563eb; }
-      &.delete { color: #dc2626; }
-
-      &:hover { background: rgba(2,6,23,0.03); }
-    }
-
-    // Column widths (desktop)
-    th:nth-child(1), td:nth-child(1) { width: 10%; min-width: 50px; }  // ID
-    th:nth-child(2), td:nth-child(2) { width: 25%; min-width: 120px; } // Name
-    th:nth-child(3), td:nth-child(3) { width: 20%; min-width: 100px; } // Street
-    th:nth-child(4), td:nth-child(4) { width: 15%; min-width: 80px; }  // Ward
-    th:nth-child(5), td:nth-child(5) { width: 15%; min-width: 80px; }  // District
-    th:nth-child(6), td:nth-child(6) { width: 15%; min-width: 80px; }  // Province
-    th:nth-child(7), td:nth-child(7) { width: 10%; min-width: 60px; text-align: center; } // Actions
-
-    // Tablet: scroll table horizontally
-    @media (max-width: 900px) {
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    // Mobile: stacked cards
-    @media (max-width: 720px) {
-      thead { display: none; }
-
-      tbody tr {
-        display: block;
-        margin-bottom: 12px;
-        background: #ffffff;
-        border-radius: 8px;
-        padding: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      th,
+      td {
+        padding: 14px 12px;
+        color: #111827;
+        font-size: 15px;
       }
 
-      tbody td {
-        display: flex;
-        justify-content: space-between;
-        padding: 8px 10px;
-        font-size: 13px;
-        white-space: normal;
+      th {
+        background-color: #c3c3c3;
+        font-weight: 600;
+        text-align: left;
+      }
 
-        &::before {
-          content: attr(data-label);
-          font-weight: 600;
-          color: #64748b;
-          margin-right: 8px;
-          flex: 1 1 40%;
+      tbody tr {
+        transition: background 0.2s;
+        &:hover {
+          background-color: #f0f3f7;
         }
       }
 
-      td .action-btn {
-        padding: 6px 10px;
+      .actions {
+        display: flex;
+        gap: 8px;
+
+        button {
+          background: #e5e7eb;
+          border-radius: 6px;
+          padding: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s;
+
+          &:hover {
+            background: #3b82f6;
+            color: #fff;
+
+            svg {
+              stroke: #fff;
+            }
+          }
+
+          svg {
+            width: 18px;
+            height: 18px;
+            stroke: #111827;
+          }
+        }
       }
     }
   }
 
-  &__summary {
-    margin-top: 12px;
-    text-align: right;
-    font-size: 13px;
-    color: #64748b;
+  /* Modal Edit Address */
+  .edit-address-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(17, 24, 39, 0.5);
+    z-index: 1000;
 
-    strong { color: #0b1220; font-weight: 700; margin-left: 6px; }
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      width: 700px;
+      max-width: 95%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+      h3 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #111827;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        align-items: center;
+
+        label {
+          display: flex;
+          flex-direction: column;
+          font-size: 14px;
+          color: #374151;
+
+          input {
+             margin-top: 6px;
+            min-height: 30px;
+            height: 35px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            font-size: 14px;
+            box-shadow: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+
+            &:focus {
+              border-color: #3b82f6;
+              box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+            }
+          }
+
+          /* React-select styles */
+          .react-select__control {
+            margin-top: 6px;
+            min-height: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            font-size: 14px;
+            box-shadow: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+          }
+
+          .react-select__control--is-focused {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+          }
+
+          .react-select__value-container {
+            padding: 0 8px;
+            font-size: 14px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+          }
+
+          .react-select__single-value {
+            color: #111827;
+          }
+
+          .react-select__menu {
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12);
+            z-index: 1100;
+          }
+
+          .react-select__menu-list {
+            max-height: 260px;
+            overflow: auto;
+          }
+
+          .react-select__option {
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #111827;
+          }
+
+          .react-select__option--is-focused {
+            background: #eef2ff;
+            color: #1f2937;
+          }
+
+          .react-select__option--is-selected {
+            background: #3b82f6;
+            color: #fff;
+          }
+        }
+
+        .field-error {
+          margin-top: 6px;
+          color: #dc2626;
+          font-size: 12px;
+        }
+      }
+
+     .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+
+  button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 40px;
+
+    &.save-btn {
+      background-color: #3b82f6 !important;
+      color: #fff !important;
+      border: none !important;
+
+      &:hover {
+        background-color: #2563eb !important;
+      }
+    }
+
+    &.cancel-btn {
+      background-color: #fe0000 !important;
+      color: #fff !important;
+      border: none !important;
+
+      &:hover {
+        background-color: #cc0000 !important;
+      }
+    }
+  }
+}
+
+    }
   }
 
-  .loading-spinner {
-    padding: 36px 0;
-    text-align: center;
-    color: #64748b;
+  @media (max-width: 768px) {
+    padding: 16px;
+
+    h2 {
+      font-size: 22px;
+    }
+
+    .table-container table th,
+    .table-container table td {
+      padding: 10px 8px;
+      font-size: 14px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sort-buttons {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  /* Ensure react-select portal menus render above modal/table */
+  .react-select__menu {
+    z-index: 99999 !important;
+  }
+
+  .react-select__menu-list {
+    z-index: 99999 !important;
+  }
+  .react-select__control {
+    z-index: 1;
   }
 }
