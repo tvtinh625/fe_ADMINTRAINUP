@@ -9,6 +9,7 @@ import OrderManagement from "../pages/home/OrderManagement.jsx";
 import UserManagement from "../pages/home/UserManagement.jsx";
 import ShopManagement from "../pages/home/ShopManagement.jsx";
 import AdminHome from "../pages/home/AdminHome.jsx";
+import ReviewManagement from "../pages/home/ReviewManagement.jsx";
 
 export default function AppRoutes() {
   return (
@@ -28,6 +29,8 @@ export default function AppRoutes() {
           <Route path="/add-product/:id" element={<CreateProduct />} />
            <Route path="/orders" element={<OrderManagement />} /> 
            <Route path="/users" element={<UserManagement />} />
+           <Route path="/reviews" element={<ReviewManagement />}
+/>
         </Route>
       </Route>
 

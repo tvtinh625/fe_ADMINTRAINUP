@@ -1,34 +1,68 @@
-import { useState, useEffect } from 'react';
-import { Home, Users, Package, BarChart, ChevronDown, ChevronUp, Store } from "lucide-react";
+import { useState, useEffect } from "react";
+import {
+  Home,
+  Users,
+  Package,
+  Store,
+  MessageSquare,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
-import '../../../styles/layout/AdminSidebar.scss';
+import "../../../styles/layout/AdminSidebar.scss";
 
-// Component con để render một mục menu
+
+// Component con render menu
 const MenuItem = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
-  const isSubMenuActive = item.submenu && item.submenu.some(sub => location.pathname.startsWith(sub.path));
+  const isSubMenuActive =
+    item.submenu &&
+    item.submenu.some((sub) =>
+      location.pathname.startsWith(sub.path)
+    );
 
-  // Tự động mở submenu nếu đang ở một trong các đường dẫn con
+
   useEffect(() => {
     if (isSubMenuActive) {
       setIsOpen(true);
     }
   }, [isSubMenuActive]);
 
+
+  // Menu có submenu
   if (item.submenu) {
-    // Render menu đa cấp (có submenu)
     return (
-      <div className={`menu-item-dropdown ${isOpen ? 'open' : ''}`}>
+      <div
+        className={`menu-item-dropdown ${
+          isOpen ? "open" : ""
+        }`}
+      >
         <div
-          className={`menu-item parent ${isSubMenuActive ? 'active' : ''}`}
+          className={`menu-item parent ${
+            isSubMenuActive ? "active" : ""
+          }`}
           onClick={() => setIsOpen(!isOpen)}
         >
           {item.icon}
+
           <span>{item.label}</span>
-          {isOpen ? <ChevronUp size={16} className="chevron" /> : <ChevronDown size={16} className="chevron" />}
+
+          {isOpen ? (
+            <ChevronUp
+              size={16}
+              className="chevron"
+            />
+          ) : (
+            <ChevronDown
+              size={16}
+              className="chevron"
+            />
+          )}
         </div>
+
+
         {isOpen && (
           <div className="submenu">
             {item.submenu.map((sub) => (
@@ -36,10 +70,12 @@ const MenuItem = ({ item }) => {
                 key={sub.path}
                 to={sub.path}
                 className={({ isActive }) =>
-                  isActive ? "submenu-item active" : "submenu-item"
+                  isActive
+                    ? "submenu-item active"
+                    : "submenu-item"
                 }
               >
-                <span>{sub.label}</span>
+                {sub.label}
               </NavLink>
             ))}
           </div>
@@ -48,13 +84,15 @@ const MenuItem = ({ item }) => {
     );
   }
 
-  // Render mục menu đơn
+
+  // Menu bình thường
   return (
     <NavLink
-      key={item.path}
       to={item.path}
       className={({ isActive }) =>
-        isActive ? "menu-item active" : "menu-item"
+        isActive
+          ? "menu-item active"
+          : "menu-item"
       }
     >
       {item.icon}
@@ -63,27 +101,77 @@ const MenuItem = ({ item }) => {
   );
 };
 
+
+
+// Sidebar chính
 export default function AdminSidebar() {
+
+
   const menuItems = [
-    { path: "/", icon: <Home size={18} />, label: "Tổng quan" },
     {
-      label: "Sản Phẩm",
+      path: "/",
+      icon: <Home size={18} />,
+      label: "Tổng quan",
+    },
+
+
+    {
+      label: "Sản phẩm",
       icon: <Package size={18} />,
       submenu: [
-        { path: "/product-types", label: "Loại sản phẩm" },
-        { path: "/products", label: "Danh sách Sản phẩm" },
+        {
+          path: "/product-types",
+          label: "Loại sản phẩm",
+        },
+        {
+          path: "/products",
+          label: "Danh sách sản phẩm",
+        },
       ],
     },
-    { path: "/users", icon: <Users size={18} />, label: "Quản Lý Người dùng" },
-    { path: "/orders", icon: <Package size={18} />, label: "Quản Lý Đơn hàng" },
-    { path: "/shops", icon: <Store size={18} />, label: "Quản Lý Shop" }
+
+
+    {
+      path: "/users",
+      icon: <Users size={18} />,
+      label: "Quản lý người dùng",
+    },
+
+
+    {
+      path: "/orders",
+      icon: <Package size={18} />,
+      label: "Quản lý đơn hàng",
+    },
+
+
+    {
+      path: "/shops",
+      icon: <Store size={18} />,
+      label: "Quản lý Shop",
+    },
+
+
+    // ======================
+    // QUẢN LÝ ĐÁNH GIÁ
+    // ======================
+    {
+      path: "/reviews",
+      icon: <MessageSquare size={18} />,
+      label: "Quản lý đánh giá",
+    },
   ];
+
+
 
   return (
     <aside className="admin-sidebar">
       <nav>
         {menuItems.map((item, index) => (
-          <MenuItem key={item.path || index} item={item} />
+          <MenuItem
+            key={item.path || index}
+            item={item}
+          />
         ))}
       </nav>
     </aside>
