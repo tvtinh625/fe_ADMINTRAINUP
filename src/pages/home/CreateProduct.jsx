@@ -391,7 +391,7 @@ export default function CreateProduct() {
         sizeErrors.weight = "Vui lòng nhập trọng lượng";
         hasError = true;
       } else {
-        const weightPattern = /^\d+(\.\d+)?\s*gram$/i;
+        const weightPattern = /^[0-9]+(\.[0-9]+)?(kg|g|lb|oz)?$/i;
         if (!weightPattern.test(size.weight.trim())) {
           sizeErrors.weight = "Trọng lượng phải theo định dạng hợp lệ (vd: 450gram)";
           hasError = true;
@@ -1110,7 +1110,7 @@ export default function CreateProduct() {
                                 <label>Trọng lượng <span className="required">*</span></label>
                                 <input
                                   type="text"
-                                  placeholder="VD: 990 gram"
+                                  placeholder="VD: 990g hoặc 4.5kg"
                                   value={size.weight}
                                   onChange={(e) => {
                                     handleSizeChange(i, "weight", e.target.value);
