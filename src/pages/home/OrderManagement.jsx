@@ -77,30 +77,34 @@ export default function OrderManagement() {
   // Handle status change (local only)
   // ---------------------------
 const handleStatusChange = async (value, order) => {
-
-  console.log(" orrderr ", order);
-  
-
   try {
     const payload = {
-      orderId: order.orderId,        // <-- giờ luôn có dữ liệu
-      newStatus: value,
-      note: order.note || ""
-    };
+  orderId: order.orderId,
+  status: value,
+  note: order.note || "",
+};
+    console.log("orderId =", order.orderId);
+    console.log("payload =", payload);
 
-    const updated = await orderService.updateStatusOrder(payload);
-    console.log("Update:", updated);
-
-    // Update Drawer
-    setSelectedOrder((prev) => ({ ...prev, status: value }));
-
-    // Update danh sách
-    setOrders((prev) =>
-      prev.map((o) =>
-        o.orderId === order.orderId ? { ...o, status: value } : o
-      )
+    const updated = await orderService.updateStatusOrder(
+      order.orderId,
+      payload
     );
 
+    console.log(updated);
+
+    setSelectedOrder((prev) => ({
+      ...prev,
+      status: value,
+    }));
+
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.orderId === order.orderId
+          ? { ...o, status: value }
+          : o
+      )
+    );
   } catch (error) {
     console.error(error);
   }
