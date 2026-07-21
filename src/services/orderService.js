@@ -6,10 +6,16 @@ const orderService = {
     return res.data?.data || [];
   },
 
-  updateStatusOrder :async (data) => {
-      const res = await axiosClient.patch("/orders/status",data);
-      return res.data?.data;
-  }
+updateStatusOrder: async (orderId, data) => {
+  console.log("PATCH URL:", `/orders/${orderId}/status`);
+
+  const res = await axiosClient.patch(
+    `/orders/${orderId}/status`,
+    data
+  );
+
+  return res.data.data;
+},
 };
 
 export default orderService;
