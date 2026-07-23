@@ -59,9 +59,14 @@ export default function UserManagement() {
       filtered.sort((a, b) => {
         const aValue = a[sortConfig.key] ?? "";
         const bValue = b[sortConfig.key] ?? "";
+        
+        if (typeof aValue === 'number' && typeof bValue === 'number') {
+          return sortConfig.direction === "asc" ? aValue - bValue : bValue - aValue;
+        }
+
         return sortConfig.direction === "asc"
-          ? aValue.localeCompare(bValue)
-          : bValue.localeCompare(aValue);
+          ? String(aValue).localeCompare(String(bValue))
+          : String(bValue).localeCompare(String(aValue));
       });
     }
     return filtered;
@@ -157,6 +162,8 @@ export default function UserManagement() {
                   <th onClick={() => handleSort("username")}>Tên</th>
                   <th onClick={() => handleSort("email")}>Email</th>
                   <th onClick={() => handleSort("provider")}>Provider</th>
+                  <th onClick={() => handleSort("tier")}>Hạng KH</th>
+                  <th onClick={() => handleSort("loyaltyPoints")}>Điểm</th>
                   <th onClick={() => handleSort("status")}>Trạng thái</th>
                   <th onClick={() => handleSort("phone")}>SĐT</th>
                 </tr>
@@ -169,6 +176,12 @@ export default function UserManagement() {
                       <td>{user.username}</td>
                       <td>{user.email}</td>
                       <td>{user.provider || "-"}</td>
+                      <td style={{ fontWeight: 'bold', color: user.tier === 'PLATINUM' ? '#0984e3' : (user.tier === 'GOLD' ? '#e1b12c' : '#7f8fa6') }}>
+                        {user.tier || "BRONZE"}
+                      </td>
+                      <td style={{ color: '#d63031', fontWeight: 'bold' }}>
+                        {user.loyaltyPoints ? user.loyaltyPoints.toLocaleString() : 0}
+                      </td>
                       <td>
                         <Select
                           value={user.status}
@@ -182,7 +195,7 @@ export default function UserManagement() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center" }}>
+                    <td colSpan={7} style={{ textAlign: "center" }}>
                       Không có dữ liệu
                     </td>
                   </tr>

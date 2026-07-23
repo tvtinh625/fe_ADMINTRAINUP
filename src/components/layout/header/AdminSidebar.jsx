@@ -5,6 +5,8 @@ import {
   Package,
   Store,
   MessageSquare,
+  DollarSign,
+  Ticket,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -113,7 +115,16 @@ export default function AdminSidebar() {
       icon: <Home size={18} />,
       label: "Tổng quan",
     },
-
+    {
+      path: "/revenue",
+      icon: <DollarSign size={18} />,
+      label: "Thống kê doanh thu",
+    },
+    {
+      path: "/coupons",
+      icon: <Ticket size={18} />,
+      label: "Mã khuyến mãi",
+    },
 
     {
       label: "Sản phẩm",

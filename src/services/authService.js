@@ -1,4 +1,4 @@
-import axiosClient from '../config/axios/axiosClient'
+import axiosClient, { tokenStorage } from '../config/axios/axiosClient'
 
 
 const authService = {
@@ -11,12 +11,23 @@ const authService = {
     return axiosClient.post(`/auth/resend-verification?email=${email}`);
   },
 
-  login: (data) => {
-    return axiosClient.post("/auth/sign-in", data);
+  login: async (data) => {
+    const res = await axiosClient.post("/auth/sign-in", data);
+    if (res.data?.data?.accessToken) {
+      tokenStorage.setAccess(res.data.data.accessToken);
+    }
+    if (res.data?.data?.refreshToken) {
+      tokenStorage.setRefresh(res.data.data.refreshToken);
+    }
+    return res;
   },
 
-  logout: () => {
-    return axiosClient.post("/auth/logout");
+  logout: async () => {
+    try {
+      await axiosClient.post("/auth/logout");
+    } finally {
+      tokenStorage.clear();
+    }
   },
 
   // lấy thông tin user hiện tại
@@ -24,8 +35,15 @@ const authService = {
     return axiosClient.get("/auth/me");
   },
   
-  loginWithGoogle: (data) => {
-    return axiosClient.post("/auth/firebase-sign-in", data);
+  loginWithGoogle: async (data) => {
+    const res = await axiosClient.post("/auth/firebase-sign-in", data);
+    if (res.data?.data?.accessToken) {
+      tokenStorage.setAccess(res.data.data.accessToken);
+    }
+    if (res.data?.data?.refreshToken) {
+      tokenStorage.setRefresh(res.data.data.refreshToken);
+    }
+    return res;
   },
 
 

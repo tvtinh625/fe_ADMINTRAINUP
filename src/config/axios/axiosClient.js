@@ -1,20 +1,43 @@
 import axios from "axios";
 
-// Use Vite env var if provided, otherwise default to localhost:3000 (your backend)
+// Admin gọi CMS backend (port 3000)
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
-const REFRESH_ENDPOINT = "/auth/refresh-token"; // match your backend
-const MAX_RETRY = 1;
+const REFRESH_ENDPOINT = "/auth/refresh-token";
 
+const ACCESS_KEY = "cms_access_token";
+const REFRESH_KEY = "cms_refresh_token";
+
+// Helpers lưu/đọc token từ localStorage (không đụng cookie)
+export const tokenStorage = {
+  getAccess: () => localStorage.getItem(ACCESS_KEY),
+  setAccess: (t) => localStorage.setItem(ACCESS_KEY, t),
+  getRefresh: () => localStorage.getItem(REFRESH_KEY),
+  setRefresh: (t) => localStorage.setItem(REFRESH_KEY, t),
+  clear: () => {
+    localStorage.removeItem(ACCESS_KEY);
+    localStorage.removeItem(REFRESH_KEY);
+  },
+};
+
+// Tạo axios instance — KHÔNG dùng withCredentials để tránh gửi cookie
 const axiosClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 15000,
-  withCredentials: true, 
+  withCredentials: false,
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// dùng EventTarget thay vì EventEmitter (browser-compatible)
+// Tự động đính kèm access token vào mỗi request
+axiosClient.interceptors.request.use((config) => {
+  const token = tokenStorage.getAccess();
+  if (token) {
+    config.headers["Authorization"] = `Bearer ${token}`;
+  }
+  return config;
+});
+
 const emitter = new EventTarget();
 
 let isRefreshing = false;
@@ -33,18 +56,16 @@ function notifyLogout() {
   emitter.dispatchEvent(new Event("logout"));
 }
 
-// public API để UI có thể nghe sự kiện logout (vd: redirect về /signin)
 export function onLogout(handler) {
   emitter.addEventListener("logout", handler);
 }
 
-// Response interceptor
+// Response interceptor — tự động refresh token khi 401
 axiosClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    // network error (no response)
     if (!error.response) {
       return Promise.reject({
         response: {
@@ -59,22 +80,18 @@ axiosClient.interceptors.response.use(
     const status = error.response.status;
     const requestUrl = originalRequest.url || "";
 
-    // do not try refresh for forbidden or auth endpoints
     if (status === 403) {
-      return Promise.reject(error); // forbidden — user not allowed
+      return Promise.reject(error);
     }
 
     if (status === 401 && !originalRequest._retry) {
-      // do not attempt refresh for sign-in or refresh endpoints themselves
       if (requestUrl.includes("/auth/sign-in") || requestUrl.includes(REFRESH_ENDPOINT)) {
         return Promise.reject(error);
       }
 
       if (isRefreshing) {
-        // queue request until refresh is done
         return new Promise((resolve, reject) => {
           subscribeTokenRefresh(() => {
-            // after refresh completes, retry original request
             axiosClient(originalRequest).then(resolve).catch(reject);
           });
         });
@@ -84,20 +101,35 @@ axiosClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        // call refresh endpoint; server should validate refresh cookie and set new access cookie
-        await axiosClient.post(REFRESH_ENDPOINT, {}, { withCredentials: true });
+        const refreshToken = tokenStorage.getRefresh();
+        if (!refreshToken) throw new Error("No refresh token");
+
+        // Gửi refresh token qua body, không dùng cookie
+        const res = await axios.post(
+          `${API_BASE_URL}${REFRESH_ENDPOINT}`,
+          { token: refreshToken },
+          {
+            headers: { "Content-Type": "application/json" },
+            withCredentials: false,
+          }
+        );
+
+        const newAccess = res.data?.data?.accessToken;
+        const newRefresh = res.data?.data?.refreshToken;
+        if (newAccess) tokenStorage.setAccess(newAccess);
+        if (newRefresh) tokenStorage.setRefresh(newRefresh);
+
         isRefreshing = false;
         onRefreshed();
         return axiosClient(originalRequest);
       } catch (refreshErr) {
         isRefreshing = false;
-        // notify UI to perform logout flow (clear redux, redirect, show modal, etc.)
+        tokenStorage.clear();
         notifyLogout();
         return Promise.reject(refreshErr);
       }
     }
 
-    // other statuses
     return Promise.reject(error);
   }
 );

@@ -3,6 +3,8 @@ import SignIn from "../pages/auth/SignIn.jsx";
 import AdminDashboard from "../layouts/AdminDashboard.jsx";
 import ProductManagement from "../pages/home/ProductManagement.jsx";
 import CategoryManagement from "../pages/home/CategoryManagement.jsx";
+import RevenueStatistics from "../pages/home/RevenueStatistics.jsx";
+import CouponManagement from "../pages/home/CouponManagement.jsx";
 import AdminRoute from "./AdminRoute.jsx";
 import CreateProduct from "../pages/home/CreateProduct.jsx";
 import OrderManagement from "../pages/home/OrderManagement.jsx";
@@ -20,6 +22,8 @@ export default function AppRoutes() {
         {/* 🏢 2. Layout Admin (AdminDashboard) */}
         <Route element={<AdminDashboard />}>
           <Route path="/" element={<AdminHome />} />
+          <Route path="/revenue" element={<RevenueStatistics />} />
+          <Route path="/coupons" element={<CouponManagement />} />
           <Route path="/products" element={<ProductManagement />} />
           <Route path="/product-types" element={<CategoryManagement />} />
           <Route path="/orders" element={<OrderManagement/>} />

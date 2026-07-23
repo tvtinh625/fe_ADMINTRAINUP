@@ -134,16 +134,14 @@
     }
 
     // Cố định chiều rộng từng cột (tỉ lệ)
-    th:nth-child(1),
-    td:nth-child(1) { width: 20%; } // Username
-    th:nth-child(2),
-    td:nth-child(2) { width: 25%; } // Email
-    th:nth-child(3),
-    td:nth-child(3) { width: 20%; } // Provider
-    th:nth-child(4),
-    td:nth-child(4) { width: 15%; } // Status
-    th:nth-child(5),
-    td:nth-child(5) { width: 20%; } // Phone
+    // Cố định chiều rộng từng cột (tỉ lệ)
+    th:nth-child(1), td:nth-child(1) { width: 15%; } // Username
+    th:nth-child(2), td:nth-child(2) { width: 20%; } // Email
+    th:nth-child(3), td:nth-child(3) { width: 10%; } // Provider
+    th:nth-child(4), td:nth-child(4) { width: 10%; } // Hạng KH
+    th:nth-child(5), td:nth-child(5) { width: 10%; } // Điểm
+    th:nth-child(6), td:nth-child(6) { width: 20%; } // Status
+    th:nth-child(7), td:nth-child(7) { width: 15%; } // Phone
   }
 
   .status-btn {
