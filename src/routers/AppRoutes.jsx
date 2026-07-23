@@ -12,6 +12,8 @@ import UserManagement from "../pages/home/UserManagement.jsx";
 import ShopManagement from "../pages/home/ShopManagement.jsx";
 import AdminHome from "../pages/home/AdminHome.jsx";
 import ReviewManagement from "../pages/home/ReviewManagement.jsx";
+import ChatManagement from "../pages/home/ChatManagement.jsx";
+import AdminSupport from "../pages/home/AdminSupport.jsx";
 
 export default function AppRoutes() {
   return (
@@ -31,10 +33,10 @@ export default function AppRoutes() {
           {/* ✅ Thêm tuyến cho CreateProduct */}
           <Route path="/add-product" element={<CreateProduct />} />
           <Route path="/add-product/:id" element={<CreateProduct />} />
-           <Route path="/orders" element={<OrderManagement />} /> 
-           <Route path="/users" element={<UserManagement />} />
-           <Route path="/reviews" element={<ReviewManagement />}
-/>
+          <Route path="/users" element={<UserManagement />} />
+          <Route path="/reviews" element={<ReviewManagement />} />
+          <Route path="/chat" element={<ChatManagement />} />
+          <Route path="/support" element={<AdminSupport />} />
         </Route>
       </Route>
 

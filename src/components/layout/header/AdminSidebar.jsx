@@ -9,6 +9,7 @@ import {
   Ticket,
   ChevronDown,
   ChevronUp,
+  Headphones,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import "../../../styles/layout/AdminSidebar.scss";
@@ -170,6 +171,16 @@ export default function AdminSidebar() {
       path: "/reviews",
       icon: <MessageSquare size={18} />,
       label: "Quản lý đánh giá",
+    },
+
+
+    // ======================
+    // TƯ VẤN TRỰC TUYẾN
+    // ======================
+    {
+      path: "/support",
+      icon: <Headphones size={18} />,
+      label: "Quản lý Hỗ trợ",
     },
   ];
 
