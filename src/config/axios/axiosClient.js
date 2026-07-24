@@ -1,7 +1,8 @@
 import axios from "axios";
 
 // Admin gọi CMS backend (port 3000)
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
+const envApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+const API_BASE_URL = envApiUrl.endsWith("/api") ? envApiUrl : `${envApiUrl.replace(/\/$/, "")}/api`;
 const REFRESH_ENDPOINT = "/auth/refresh-token";
 
 const ACCESS_KEY = "cms_access_token";

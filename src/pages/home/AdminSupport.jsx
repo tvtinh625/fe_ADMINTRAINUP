@@ -15,7 +15,9 @@ import {
 } from "lucide-react";
 import "../../styles/pages/home/AdminSupport.scss";
 
-const API_BASE_URL = "http://localhost:8080/api/chat";
+const envApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+const cleanApiBase = envApiUrl.endsWith("/api") ? envApiUrl : `${envApiUrl.replace(/\/$/, "")}/api`;
+const API_BASE_URL = `${cleanApiBase}/chat`;
 
 export default function AdminSupport() {
   const [conversations, setConversations] = useState([]);

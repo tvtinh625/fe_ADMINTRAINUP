@@ -1,5 +1,6 @@
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+const envApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+export const API_BASE_URL = envApiUrl.endsWith("/api") ? envApiUrl : `${envApiUrl.replace(/\/$/, "")}/api`;
 
 export const ERROR_CODES = {
   EMAIL_EXISTS: "USR.EMAIL_EXISTS",           
