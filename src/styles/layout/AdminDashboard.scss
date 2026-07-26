@@ -1,3 +1,10 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
 .admin-dashboard {
   display: flex;
   flex-direction: column;
@@ -21,8 +28,8 @@
   .admin-content {
     flex: 1;
     min-width: 0;
-    padding: 1.5rem;
+    padding: 0;
     overflow-y: auto;
-    background: #1e293b;
+    background: #f8fafc;
   }
 }

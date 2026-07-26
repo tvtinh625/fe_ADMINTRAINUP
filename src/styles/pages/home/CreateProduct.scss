@@ -43,7 +43,7 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // ===== Main Container =====
 .create-product-container {
-  min-height: 100vh;
+  min-height: 100%;
   background: $bg-main;
   padding-bottom: 80px;
 

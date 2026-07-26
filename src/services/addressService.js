@@ -1,6 +1,6 @@
 import axiosClient from '../config/axios/axiosClient'
 const addressService = {
-  
+
   getProvinces: async () => {
     return axiosClient.get("/address/provinces").then((res) => res.data?.data ?? res.data ?? []);
   },

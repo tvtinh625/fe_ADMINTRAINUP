@@ -5,7 +5,7 @@ const revenueService = {
     let url = `/revenue/summary?groupBy=${groupBy}`;
     if (from) url += `&from=${from}`;
     if (to) url += `&to=${to}`;
-    
+
     const res = await axiosClient.get(url);
     return res.data?.data;
   }

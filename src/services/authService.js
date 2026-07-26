@@ -1,4 +1,5 @@
-import axiosClient, { tokenStorage } from '../config/axios/axiosClient';
+import axiosClient, { tokenStorage } from '../config/axios/axiosClient'
+
 
 const authService = {
 
@@ -11,8 +12,7 @@ const authService = {
   },
 
   login: async (data) => {
-    // baseURL đã có /api nên chỗ này chỉ cần /auth/sign-in
-    const res = await axiosClient.post("/auth/sign-in", data); 
+    const res = await axiosClient.post("/auth/sign-in", data);
     if (res.data?.data?.accessToken) {
       tokenStorage.setAccess(res.data.data.accessToken);
     }
@@ -30,7 +30,7 @@ const authService = {
     }
   },
 
-  // Lấy thông tin user hiện tại
+  // lấy thông tin user hiện tại
   getCurrentUser: () => {
     return axiosClient.get("/auth/me");
   },
@@ -45,6 +45,8 @@ const authService = {
     }
     return res;
   },
+
+
 
 };
 
